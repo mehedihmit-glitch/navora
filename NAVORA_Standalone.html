@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVORA | Sovereign Habit & Ritual Architecture (Standalone)</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Inlined Fallback Styles to guarantee single-file operation */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Stardust Canvas -->
+  <canvas id="stardust-canvas"></canvas>
+
+  <!-- SVG Gradients Definition -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="goldGradientSvg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F3E3B6" />
+        <stop offset="50%" stop-color="#D6B46A" />
+        <stop offset="100%" stop-color="#A68337" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app-container">
+
+    <!-- ====================================================================
+         1. SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a class="brand-wrapper" onclick="App.navigateTo('dashboard')">
+          <div class="brand-crest">
+            <i class="fas fa-gem"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">NAVORA</span>
+            <span class="brand-tagline">Ritual Architecture</span>
+          </div>
+        </a>
+        <button class="sidebar-collapse-btn" id="collapseSidebarBtn" title="Toggle Sidebar">
+          <i class="fas fa-chevron-left" id="collapseIcon"></i>
+        </button>
+      </div>
+
+      <!-- Executive Profile Summary -->
+      <div class="sidebar-user" onclick="App.navigateTo('settings')">
+        <div class="user-avatar-wrap">
+          <span class="user-avatar-monogram" id="userMonogram">LA</span>
+          <span class="user-status-dot" title="Active Sovereign Status"></span>
+        </div>
+        <div class="user-meta">
+          <div class="user-name" id="userSidebarName">Lord Alexander</div>
+          <div class="user-tier">
+            <i class="fas fa-crown"></i>
+            <span id="userSidebarTier">Sovereign Tier</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Command Center</div>
+
+        <a class="nav-link active" data-view="dashboard" onclick="App.navigateTo('dashboard')">
+          <i class="fas fa-compass nav-icon"></i>
+          <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-link" data-view="habits" onclick="App.navigateTo('habits')">
+          <i class="fas fa-layer-group nav-icon"></i>
+          <span class="nav-text">My Habits</span>
+          <span class="nav-badge" id="sidebarHabitCount">6</span>
+        </a>
+
+        <a class="nav-link" data-view="calendar" onclick="App.navigateTo('calendar')">
+          <i class="fas fa-calendar-alt nav-icon"></i>
+          <span class="nav-text">Habit Calendar</span>
+        </a>
+
+        <a class="nav-link" data-view="statistics" onclick="App.navigateTo('statistics')">
+          <i class="fas fa-chart-pie nav-icon"></i>
+          <span class="nav-text">Statistics</span>
+        </a>
+
+        <div class="nav-section-label">Sovereignty</div>
+
+        <a class="nav-link" data-view="badges" onclick="App.navigateTo('badges')">
+          <i class="fas fa-award nav-icon"></i>
+          <span class="nav-text">Achievement Badges</span>
+          <span class="nav-badge" id="sidebarBadgeCount">7/12</span>
+        </a>
+
+        <a class="nav-link" data-view="history" onclick="App.navigateTo('history')">
+          <i class="fas fa-clock-rotate-left nav-icon"></i>
+          <span class="nav-text">History</span>
+        </a>
+
+        <a class="nav-link" data-view="premium" onclick="App.navigateTo('premium')">
+          <i class="fas fa-crown nav-icon" style="color: var(--gold-primary);"></i>
+          <span class="nav-text" style="color: var(--gold-light); font-weight: 600;">Membership</span>
+        </a>
+
+        <div class="nav-section-label">Preferences</div>
+
+        <a class="nav-link" data-view="settings" onclick="App.navigateTo('settings')">
+          <i class="fas fa-sliders nav-icon"></i>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer Action -->
+      <div class="sidebar-footer">
+        <button class="btn-quick-habit" onclick="App.openHabitModal()">
+          <i class="fas fa-plus"></i>
+          <span>Establish Ritual</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <main class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" title="Open Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1 id="headerViewTitle"><i class="fas fa-compass" style="color: var(--gold-primary); font-size: 16px;"></i> Executive Dashboard</h1>
+            <p id="headerViewSubtitle">Architecting discipline, mastery, and daily sovereign rituals</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-pill">
+            <i class="far fa-calendar-check"></i>
+            <span id="currentDateDisplay">Wednesday, Nov 18, 2026</span>
+          </div>
+
+          <div class="streak-pill" title="Unbroken Sovereign Master Streak">
+            <i class="fas fa-fire"></i>
+            <span id="headerStreakCount">18 Days</span>
+          </div>
+
+          <button class="header-action-btn active" id="audioToggleBtn" onclick="App.toggleAudio()" title="Sound Feedback (Web Audio Chimes)">
+            <i class="fas fa-volume-high" id="audioIcon"></i>
+          </button>
+
+          <button class="btn-gold" onclick="App.openHabitModal()" style="padding: 8px 14px; font-size: 12.5px;">
+            <i class="fas fa-plus"></i>
+            <span class="desktop-only">New Ritual</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="mantra-banner">
+            <div class="mantra-content">
+              <div class="mantra-label"><i class="fas fa-feather-pointed"></i> Sovereign Thought of the Day</div>
+              <div class="mantra-quote" id="mantraText">"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</div>
+              <div class="mantra-author" id="mantraAuthor">— Aristotle</div>
+            </div>
+            <button class="btn-refresh-mantra" onclick="App.refreshMantra()" title="New Inspiration">
+              <i class="fas fa-arrows-rotate"></i>
+            </button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-title">Today's Adherence</span>
+                <div class="metric-icon-wrap"><i class="fas fa-bullseye"></i></div>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-number" id="dashAdherenceRate">83%</span>
+                <span class="metric-sub" id="dashHabitRatio">5 of 6 rituals</span>
+              </div>
+              <div class="metric-footer">
+                <i class="fas fa-arrow-trend-up"></i>
+                <span>+12% above 30-day baseline</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-title">Master Streak</span>
+                <div class="metric-icon-wrap" style="color: #F87171;"><i class="fas fa-fire-flame-curved"></i></div>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-number" id="dashCurrentStreak">18</span>
+                <span class="metric-sub">Consecutive Days</span>
+              </div>
+              <div class="metric-footer neutral">
+                <i class="fas fa-trophy" style="color: var(--gold-primary);"></i>
+                <span id="dashBestStreak">Personal Record: 34 Days</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-title">Sovereign Quotient</span>
+                <div class="metric-icon-wrap" style="color: #38BDF8;"><i class="fas fa-brain"></i></div>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-number" id="dashFocusScore">94</span>
+                <span class="metric-sub">/ 100 Elite</span>
+              </div>
+              <div class="metric-footer">
+                <i class="fas fa-shield-halved"></i>
+                <span>Top 2% High-Performer Cohort</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-title">Rituals Manifested</span>
+                <div class="metric-icon-wrap" style="color: #34D399;"><i class="fas fa-certificate"></i></div>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-number" id="dashTotalCompletions">382</span>
+                <span class="metric-sub">Lifetime</span>
+              </div>
+              <div class="metric-footer neutral">
+                <i class="fas fa-bolt" style="color: var(--gold-light);"></i>
+                <span id="dashWeekCompletions">36 logged this week</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-layout">
+            <div class="habits-today-container">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-list-check"></i></div>
+                  <div>
+                    <h3>Today's Ritual Order</h3>
+                    <p>Execute with unwavering intention and grace</p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn-outline" onclick="App.markAllToday()" style="font-size: 11.5px; padding: 6px 12px;">
+                    <i class="fas fa-check-double"></i> Mark All Done
+                  </button>
+                </div>
+              </div>
+
+              <div class="time-slot-group">
+                <div class="time-slot-header">
+                  <div class="time-slot-title"><i class="fas fa-sun" style="color: #FBBF24;"></i> Morning Prime (05:00 - 12:00)</div>
+                  <span class="time-slot-count" id="morningSlotCount">3 Rituals</span>
+                </div>
+                <div id="morningHabitsList"></div>
+              </div>
+
+              <div class="time-slot-group">
+                <div class="time-slot-header">
+                  <div class="time-slot-title"><i class="fas fa-bolt" style="color: #38BDF8;"></i> Afternoon Momentum (12:00 - 18:00)</div>
+                  <span class="time-slot-count" id="afternoonSlotCount">2 Rituals</span>
+                </div>
+                <div id="afternoonHabitsList"></div>
+              </div>
+
+              <div class="time-slot-group">
+                <div class="time-slot-header">
+                  <div class="time-slot-title"><i class="fas fa-moon" style="color: #C084FC;"></i> Evening Reflection (18:00 - 23:00)</div>
+                  <span class="time-slot-count" id="eveningSlotCount">1 Ritual</span>
+                </div>
+                <div id="eveningHabitsList"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-sidebar-widgets">
+              <div class="navora-card">
+                <div class="card-header-flex" style="margin-bottom: 0;">
+                  <div class="card-title-wrap">
+                    <div class="card-icon-badge"><i class="fas fa-chart-simple"></i></div>
+                    <div>
+                      <h3>Daily Completion</h3>
+                      <p>Real-time execution ring</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="adherence-circle-wrap">
+                  <svg class="radial-svg" width="160" height="160" viewBox="0 0 160 160">
+                    <circle class="radial-track" cx="80" cy="80" r="65"></circle>
+                    <circle class="radial-progress" id="dashRadialCircle" cx="80" cy="80" r="65" stroke-dasharray="408.4" stroke-dashoffset="69"></circle>
+                  </svg>
+                  <div class="radial-center-text">
+                    <span class="radial-percent" id="dashRadialPercent">83%</span>
+                    <span class="radial-label">Adherence</span>
+                  </div>
+                </div>
+
+                <div class="adherence-legend">
+                  <div class="legend-item">
+                    <div class="legend-val" id="dashLegendDone" style="color: #34D399;">5</div>
+                    <div class="legend-lbl">Completed</div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-val" id="dashLegendPending" style="color: var(--gold-light);">1</div>
+                    <div class="legend-lbl">Remaining</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="focus-timer-widget">
+                <div class="card-title-wrap" style="justify-content: center; margin-bottom: 8px;">
+                  <i class="fas fa-stopwatch" style="color: var(--gold-primary); font-size: 16px;"></i>
+                  <h3 style="font-size: 15px;">Ritual Focus Timer</h3>
+                </div>
+                <p style="font-size: 12px; color: var(--text-soft-gray);">Single-task deep immersion block</p>
+                <div class="timer-display" id="pomodoroDisplay">25:00</div>
+                <div class="timer-controls">
+                  <button class="timer-btn-primary" id="timerStartBtn" onclick="App.toggleTimer()">
+                    <i class="fas fa-play" id="timerPlayIcon"></i> Begin Focus
+                  </button>
+                  <button class="timer-btn-sub" onclick="App.resetTimer()" title="Reset Timer">
+                    <i class="fas fa-rotate-right"></i>
+                  </button>
+                  <button class="timer-btn-sub" onclick="App.switchTimerMode()" id="timerModeBtn" title="Switch 25m / 5m Break">
+                    25m
+                  </button>
+                </div>
+              </div>
+
+              <div class="navora-card" style="background: linear-gradient(145deg, rgba(14, 44, 82, 0.8), rgba(9, 32, 63, 0.9));">
+                <div class="card-title-wrap" style="margin-bottom: 12px;">
+                  <div class="card-icon-badge" style="background: rgba(214, 180, 106, 0.16); color: var(--gold-light);">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                  </div>
+                  <div>
+                    <h3 style="font-size: 15px;">Sovereign Intelligence</h3>
+                    <p>Algorithmic habit optimization</p>
+                  </div>
+                </div>
+                <p id="coachInsightText" style="font-size: 12.5px; color: var(--text-soft-gray); line-height: 1.5; margin-bottom: 12px;">
+                  "Your morning meditation adherence has reached a flawless 14-day streak. Consider pairing your reading session directly after meditation for optimal cognitive consolidation."
+                </p>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--gold-light);">
+                  <span><i class="fas fa-bolt"></i> Behavioral Pattern Sync</span>
+                  <a href="#" onclick="App.generateNewInsight(); return false;" style="color: var(--gold-primary); text-decoration: none; font-weight: 600;">Next Insight →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MY HABITS -->
+        <section class="view-section" id="view-habits">
+          <div class="view-top-bar">
+            <div class="filter-pills-row" id="habitsFilterRow">
+              <button class="filter-pill active" onclick="App.filterHabits('all', this)"><i class="fas fa-border-all"></i> All Rituals</button>
+              <button class="filter-pill" onclick="App.filterHabits('Morning', this)"><i class="fas fa-sun"></i> Morning</button>
+              <button class="filter-pill" onclick="App.filterHabits('Mindfulness', this)"><i class="fas fa-brain"></i> Mindfulness</button>
+              <button class="filter-pill" onclick="App.filterHabits('Fitness', this)"><i class="fas fa-dumbbell"></i> Vitality</button>
+              <button class="filter-pill" onclick="App.filterHabits('Intellect', this)"><i class="fas fa-book-open"></i> Intellect</button>
+              <button class="filter-pill" onclick="App.filterHabits('Evening', this)"><i class="fas fa-moon"></i> Evening</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="search-input-wrap">
+                <i class="fas fa-magnifying-glass"></i>
+                <input type="text" id="habitSearchInput" class="search-input" placeholder="Filter rituals by name..." oninput="App.searchHabits(this.value)">
+              </div>
+              <button class="btn-gold" onclick="App.openHabitModal()"><i class="fas fa-plus"></i> Add Ritual</button>
+            </div>
+          </div>
+          <div class="habits-cards-grid" id="habitsCardsContainer"></div>
+        </section>
+
+        <!-- VIEW 3: HABIT CALENDAR -->
+        <section class="view-section" id="view-calendar">
+          <div class="calendar-view-wrapper">
+            <div class="calendar-controls-bar">
+              <div class="calendar-month-nav">
+                <button class="btn-icon-subtle" onclick="App.changeCalendarMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="month-display-title" id="calendarMonthTitle">November 2026</div>
+                <button class="btn-icon-subtle" onclick="App.changeCalendarMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                <button class="btn-outline" onclick="App.resetCalendarToToday()" style="padding: 6px 14px; font-size: 12px; margin-left: 8px;">Today</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <label style="font-size: 12.5px; color: var(--text-soft-gray);">Filter Ritual:</label>
+                <select id="calendarHabitFilter" class="calendar-filter-select" onchange="App.renderCalendar()">
+                  <option value="all">Overall Adherence (All Rituals)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calendar-grid-card">
+              <div class="weekdays-header">
+                <div class="weekday-col-name">Sun</div>
+                <div class="weekday-col-name">Mon</div>
+                <div class="weekday-col-name">Tue</div>
+                <div class="weekday-col-name">Wed</div>
+                <div class="weekday-col-name">Thu</div>
+                <div class="weekday-col-name">Fri</div>
+                <div class="weekday-col-name">Sat</div>
+              </div>
+              <div class="days-matrix" id="calendarDaysMatrix"></div>
+            </div>
+
+            <div class="heatmap-card">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-chart-line"></i></div>
+                  <div>
+                    <h3>Constellation Adherence Matrix</h3>
+                    <p>90-day consistency heatmap across all routines</p>
+                  </div>
+                </div>
+              </div>
+              <div class="heatmap-grid-scroll">
+                <div class="heatmap-matrix" id="heatmapMatrix"></div>
+              </div>
+              <div class="heat-legend">
+                <span>Infrequent</span>
+                <div class="heat-cell level-0"></div>
+                <div class="heat-cell level-1"></div>
+                <div class="heat-cell level-2"></div>
+                <div class="heat-cell level-3"></div>
+                <div class="heat-cell level-4"></div>
+                <span>Sovereign (100%)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: STATISTICS -->
+        <section class="view-section" id="view-statistics">
+          <div class="stat-metric-row">
+            <div class="stat-kpi-box">
+              <h5>Consistency Index</h5>
+              <div class="kpi-num" id="statConsistency">91.4%</div>
+              <small style="color: var(--status-success); font-size: 11px;">+3.2% vs last month</small>
+            </div>
+            <div class="stat-kpi-box">
+              <h5>Total Manifestations</h5>
+              <div class="kpi-num" id="statCompletions">382</div>
+              <small style="color: var(--text-soft-gray); font-size: 11px;">Logs verified</small>
+            </div>
+            <div class="stat-kpi-box">
+              <h5>Active Master Streak</h5>
+              <div class="kpi-num" id="statStreak">18 Days</div>
+              <small style="color: #FBBF24; font-size: 11px;">Unbroken</small>
+            </div>
+            <div class="stat-kpi-box">
+              <h5>Best Routine Record</h5>
+              <div class="kpi-num" id="statBestRecord">34 Days</div>
+              <small style="color: var(--gold-light); font-size: 11px;">Morning Meditation</small>
+            </div>
+          </div>
+
+          <div class="stats-grid-cards">
+            <div class="chart-card">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-arrow-trend-up"></i></div>
+                  <div><h3>30-Day Adherence Curve</h3><p>Daily completion percentages</p></div>
+                </div>
+              </div>
+              <div class="canvas-container"><canvas id="trendChartCanvas"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-chart-pie"></i></div>
+                  <div><h3>Domain Balance</h3><p>Habits distribution</p></div>
+                </div>
+              </div>
+              <div class="canvas-container"><canvas id="categoryChartCanvas"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-chart-column"></i></div>
+                  <div><h3>Day-of-Week Adherence</h3><p>Mon–Sun success</p></div>
+                </div>
+              </div>
+              <div class="canvas-container"><canvas id="weekdayChartCanvas"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="card-header-flex">
+                <div class="card-title-wrap">
+                  <div class="card-icon-badge"><i class="fas fa-clock"></i></div>
+                  <div><h3>Temporal Efficiency</h3><p>Morning / Afternoon / Evening</p></div>
+                </div>
+              </div>
+              <div class="canvas-container"><canvas id="temporalChartCanvas"></canvas></div>
+            </div>
+          </div>
+
+          <div class="navora-card">
+            <div class="card-header-flex">
+              <div class="card-title-wrap">
+                <div class="card-icon-badge"><i class="fas fa-ranking-star"></i></div>
+                <div><h3>Ritual Performance Hierarchy</h3><p>Ranked breakdown of adherence</p></div>
+              </div>
+            </div>
+            <div id="statsHabitTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: BADGES -->
+        <section class="view-section" id="view-badges">
+          <div class="view-top-bar">
+            <div>
+              <h2 style="font-family: var(--font-display); font-size: 22px; color: var(--gold-light);">Sovereign Accolades</h2>
+              <p style="font-size: 13px; color: var(--text-soft-gray);">Milestones unlocked through relentless consistency</p>
+            </div>
+            <div class="badges-tier-filter">
+              <button class="filter-pill active" onclick="App.filterBadges('all', this)">All Badges</button>
+              <button class="filter-pill" onclick="App.filterBadges('unlocked', this)">Unlocked (7)</button>
+              <button class="filter-pill" onclick="App.filterBadges('locked', this)">In Progress (5)</button>
+            </div>
+          </div>
+          <div class="badges-grid" id="badgesGridContainer"></div>
+        </section>
+
+        <!-- VIEW 6: HISTORY -->
+        <section class="view-section" id="view-history">
+          <div class="history-controls">
+            <div>
+              <h2 style="font-family: var(--font-display); font-size: 20px; color: var(--gold-light);">Manifestation Ledger</h2>
+              <p style="font-size: 12.5px; color: var(--text-soft-gray);">Permanent record of all executed rituals</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <select id="historyFilterRange" class="calendar-filter-select" onchange="App.filterHistoryTable()">
+                <option value="all">All Recorded History</option>
+                <option value="today">Today</option>
+                <option value="7days">Past 7 Days</option>
+                <option value="30days">Past 30 Days</option>
+              </select>
+              <button class="btn-outline" onclick="App.exportHistoryCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+              <button class="btn-gold" onclick="App.openRetroactiveModal()"><i class="fas fa-calendar-plus"></i> Retroactive Log</button>
+            </div>
+          </div>
+          <div class="history-table-card">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date & Timestamp</th>
+                  <th>Ritual Name</th>
+                  <th>Domain</th>
+                  <th>Target Accomplished</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 7: PREMIUM -->
+        <section class="view-section" id="view-premium">
+          <div class="premium-hero">
+            <div class="premium-badge-crest"><i class="fas fa-crown"></i> The Sovereign Standard</div>
+            <h2>Elevate Your Routine To Dynasty Grade</h2>
+            <p>Unlock unconstrained ritual capacity, proprietary bio-insights, and concierge sync.</p>
+          </div>
+          <div class="billing-toggle-wrap">
+            <span style="font-size: 13.5px; color: var(--text-soft-gray);">Monthly</span>
+            <div class="billing-switch">
+              <div class="billing-opt active" id="billingMonthlyOpt" onclick="App.setBillingCycle('monthly')">Monthly</div>
+              <div class="billing-opt" id="billingAnnualOpt" onclick="App.setBillingCycle('annual')">Annual (Save 35%)</div>
+            </div>
+            <span style="font-size: 13.5px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-gift"></i> 2 Months Free</span>
+          </div>
+          <div class="pricing-cards-grid">
+            <div class="pricing-card">
+              <div>
+                <div class="pricing-plan-name">Navora Atelier</div>
+                <div class="pricing-plan-desc">Fundamental routine architecture for budding practitioners.</div>
+                <div class="pricing-price-wrap">
+                  <span class="price-curr">$</span>
+                  <span class="price-num">0</span>
+                  <span class="price-period">/ month</span>
+                </div>
+                <ul class="pricing-features-list">
+                  <li><i class="fas fa-check"></i> Up to 5 Active Rituals</li>
+                  <li><i class="fas fa-check"></i> Basic Completion History</li>
+                  <li><i class="fas fa-check"></i> Standard Calendar Grid</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width: 100%; justify-content: center;" onclick="App.showToast('You are currently on the Sovereign tier.')">Current Baseline</button>
+            </div>
+
+            <div class="pricing-card featured">
+              <div class="popular-ribbon">Active Tier</div>
+              <div>
+                <div class="pricing-plan-name" style="color: var(--gold-light);">Navora Sovereign</div>
+                <div class="pricing-plan-desc">The executive choice for uncompromising discipline and deep work.</div>
+                <div class="pricing-price-wrap">
+                  <span class="price-curr">$</span>
+                  <span class="price-num" id="sovereignPrice">19</span>
+                  <span class="price-period" id="sovereignPeriod">/ month</span>
+                </div>
+                <ul class="pricing-features-list">
+                  <li><i class="fas fa-check"></i> <strong>Unlimited</strong> Rituals & Habits</li>
+                  <li><i class="fas fa-check"></i> Sovereign AI Habit Intelligence</li>
+                  <li><i class="fas fa-check"></i> Infinite Cloud Manifestation Ledger</li>
+                  <li><i class="fas fa-check"></i> Constellation Heatmap & Deep Analytics</li>
+                  <li><i class="fas fa-check"></i> Streak Protection Vault (3x Freezes)</li>
+                </ul>
+              </div>
+              <button class="btn-gold" style="width: 100%; justify-content: center;" onclick="App.showToast('Sovereign Membership is currently active on your account!')"><i class="fas fa-crown"></i> Active Privilege</button>
+            </div>
+
+            <div class="pricing-card">
+              <div>
+                <div class="pricing-plan-name">Navora Dynasty</div>
+                <div class="pricing-plan-desc">Private executive club for family offices, founders, and elite teams.</div>
+                <div class="pricing-price-wrap">
+                  <span class="price-curr">$</span>
+                  <span class="price-num" id="dynastyPrice">79</span>
+                  <span class="price-period" id="dynastyPeriod">/ month</span>
+                </div>
+                <ul class="pricing-features-list">
+                  <li><i class="fas fa-check"></i> Everything in Sovereign Tier</li>
+                  <li><i class="fas fa-check"></i> Multi-Seat Executive Cohort (5 Users)</li>
+                  <li><i class="fas fa-check"></i> 1-on-1 Routine Consultation</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width: 100%; justify-content: center;" onclick="App.openDynastyInquiry()">Request Private Invitation</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: SETTINGS -->
+        <section class="view-section" id="view-settings">
+          <div class="settings-layout">
+            <div class="settings-tabs-menu">
+              <button class="settings-tab-btn active" onclick="App.switchSettingsTab('profile', this)"><i class="fas fa-user-tie"></i> Profile & Persona</button>
+              <button class="settings-tab-btn" onclick="App.switchSettingsTab('habits', this)"><i class="fas fa-gears"></i> Habit Protocol</button>
+              <button class="settings-tab-btn" onclick="App.switchSettingsTab('audio', this)"><i class="fas fa-volume-high"></i> Sensory & Audio</button>
+              <button class="settings-tab-btn" onclick="App.switchSettingsTab('storage', this)"><i class="fas fa-database"></i> Vault & Data</button>
+              <button class="settings-tab-btn" onclick="App.switchSettingsTab('about', this)"><i class="fas fa-circle-info"></i> About Navora</button>
+            </div>
+
+            <div class="settings-content-card">
+              <div class="settings-tab-pane" id="pane-profile">
+                <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--gold-light); margin-bottom: 6px;">Executive Persona</h3>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Display Name</label>
+                  <input type="text" id="settingUserName" class="form-control-custom" value="Lord Alexander">
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Honorific / Title</label>
+                  <input type="text" id="settingUserTitle" class="form-control-custom" value="Archon of Routine — Level 7">
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Personal Motto</label>
+                  <input type="text" id="settingUserMotto" class="form-control-custom" value="Relentless discipline breeds sovereign freedom.">
+                </div>
+                <button class="btn-gold" onclick="App.saveProfileSettings()"><i class="fas fa-floppy-disk"></i> Save Profile</button>
+              </div>
+
+              <div class="settings-tab-pane" id="pane-habits" style="display: none;">
+                <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--gold-light); margin-bottom: 6px;">Habit Engine Protocol</h3>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">First Day of the Week</label>
+                  <select id="settingWeekStart" class="form-control-custom">
+                    <option value="monday" selected>Monday (ISO Executive)</option>
+                    <option value="sunday">Sunday (Traditional)</option>
+                  </select>
+                </div>
+                <button class="btn-gold" onclick="App.saveHabitProtocolSettings()"><i class="fas fa-floppy-disk"></i> Apply Protocols</button>
+              </div>
+
+              <div class="settings-tab-pane" id="pane-audio" style="display: none;">
+                <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--gold-light); margin-bottom: 6px;">Sensory Architecture</h3>
+                <div class="switch-row">
+                  <div class="switch-label-wrap">
+                    <h4>Golden Harp Chime Feedback</h4>
+                    <p>Web Audio harmonic resonance on completion</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="settingAudioChime" checked onchange="App.toggleSettingAudio(this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div style="margin-top: 20px;">
+                  <button class="btn-outline" onclick="App.playTestSound()"><i class="fas fa-play"></i> Test Golden Harp Chime</button>
+                </div>
+              </div>
+
+              <div class="settings-tab-pane" id="pane-storage" style="display: none;">
+                <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--gold-light); margin-bottom: 6px;">Vault & Data Portability</h3>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                  <div style="background: rgba(14, 44, 82, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); padding: 16px; border-radius: var(--card-radius-sm); display: flex; align-items: center; justify-content: space-between;">
+                    <div><strong>Export Sovereign Archive (JSON)</strong></div>
+                    <button class="btn-gold" onclick="App.exportFullJSON()"><i class="fas fa-download"></i> Backup JSON</button>
+                  </div>
+                  <div style="background: rgba(14, 44, 82, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); padding: 16px; border-radius: var(--card-radius-sm); display: flex; align-items: center; justify-content: space-between;">
+                    <div><strong>Reload High-Performance Demo Data</strong></div>
+                    <button class="btn-outline" onclick="App.reloadDemoData()"><i class="fas fa-rotate"></i> Load Demo Data</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-tab-pane" id="pane-about" style="display: none;">
+                <div style="text-align: center; padding: 20px 0;">
+                  <h2 style="font-family: var(--font-display); font-size: 24px; color: var(--gold-light);">NAVORA v2.4.0</h2>
+                  <p style="color: var(--gold-primary); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">Sovereign Edition</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="habitModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="habitModalTitle"><i class="fas fa-plus" style="color: var(--gold-primary); font-size: 15px;"></i> Establish New Ritual</h3>
+        <button class="modal-close-btn" onclick="App.closeHabitModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="habitForm" onsubmit="App.saveHabit(event)">
+          <input type="hidden" id="editHabitId">
+          <div class="form-group-custom">
+            <label class="form-label-custom">Ritual Title *</label>
+            <input type="text" id="habitNameInput" class="form-control-custom" placeholder="e.g. Morning Meditation & Breathwork" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group-custom">
+              <label class="form-label-custom">Domain / Category</label>
+              <select id="habitCategoryInput" class="form-control-custom">
+                <option value="Mindfulness">Mindfulness & Mental</option>
+                <option value="Fitness">Fitness & Vitality</option>
+                <option value="Intellect">Intellect & Mastery</option>
+                <option value="Career">Career & Execution</option>
+                <option value="Evening">Evening Reflection</option>
+              </select>
+            </div>
+            <div class="form-group-custom">
+              <label class="form-label-custom">Temporal Slot</label>
+              <select id="habitTimeSlotInput" class="form-control-custom">
+                <option value="Morning">Morning Prime</option>
+                <option value="Afternoon">Afternoon Momentum</option>
+                <option value="Evening">Evening Reflection</option>
+                <option value="AllDay">Flexible / All Day</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-custom">
+            <label class="form-label-custom">Routine Cue / Trigger Note</label>
+            <input type="text" id="habitCueInput" class="form-control-custom" placeholder="e.g. Immediately upon morning cold shower...">
+          </div>
+          <div class="modal-footer" style="padding: 16px 0 0; margin-top: 20px;">
+            <button type="button" class="btn-outline" onclick="App.closeHabitModal()">Cancel</button>
+            <button type="submit" class="btn-gold"><i class="fas fa-check"></i> Save Ritual</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="dayInspectorModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dayInspectorTitle"><i class="fas fa-calendar-day" style="color: var(--gold-primary); font-size: 15px;"></i> Day Inspection</h3>
+        <button class="modal-close-btn" onclick="App.closeDayInspector()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="dayInspectorSubtitle" style="font-size: 12.5px; color: var(--text-soft-gray); margin-bottom: 18px;">Rituals manifest on this date:</p>
+        <div id="dayInspectorHabitsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="App.closeDayInspector()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="retroactiveModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fas fa-clock-rotate-left" style="color: var(--gold-primary); font-size: 15px;"></i> Retroactive Manifestation</h3>
+        <button class="modal-close-btn" onclick="App.closeRetroactiveModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="App.saveRetroactiveLog(event)">
+          <div class="form-group-custom">
+            <label class="form-label-custom">Select Ritual *</label>
+            <select id="retroHabitSelect" class="form-control-custom" required></select>
+          </div>
+          <div class="form-group-custom">
+            <label class="form-label-custom">Date Manifested *</label>
+            <input type="date" id="retroDateInput" class="form-control-custom" required>
+          </div>
+          <div class="modal-footer" style="padding: 16px 0 0; margin-top: 20px;">
+            <button type="button" class="btn-outline" onclick="App.closeRetroactiveModal()">Cancel</button>
+            <button type="submit" class="btn-gold"><i class="fas fa-check"></i> Record Entry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
